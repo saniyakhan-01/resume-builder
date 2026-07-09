@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Resume Builder</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+}
+
+.container{
+    width:80%;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+}
+
+h1{
+    text-align:center;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+textarea{
+    height:80px;
+}
+
+button{
+    padding:12px 20px;
+    margin:10px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.resume{
+    margin-top:20px;
+    padding:20px;
+    border:2px solid black;
+    background:white;
+}
+
+.hero{
+    background:black;
+}
+
+footer{
+    text-align:center;
+    margin-top:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Resume Builder</h1>
+
+<p>Create your professional resume instantly.</p>
+
+<label>Name</label>
+<input id="name" placeholder="Enter your name">
+
+<label>Email</label>
+<input id="email" placeholder="Enter your email">
+
+<label>Phone</label>
+<input id="phone" placeholder="Enter phone number">
+
+<label>Skills</label>
+<textarea id="skills" placeholder="Enter your skills"></textarea>
+
+<label>Education</label>
+<textarea id="education" placeholder="Enter your education"></textarea>
+
+<label>Experience</label>
+<textarea id="experience" placeholder="Enter your experience"></textarea>
+
+
+<button onclick="createResume()">Generate Resume</button>
+
+<div class="resume" id="output">
+Your resume will appear here.
+</div>
+
+<button onclick="window.print()">Download Resume</button>
+
+
+<a href="https://digitalheroesco.com" target="_blank">
+<button class="hero">
+Built for Digital Heroes
+</button>
+</a>
+
+
+<footer>
+<p>Created by: Saniya Begum</p>
+<p>Email: skhan1042006@gmail.com</p>
+</footer>
+
+
+</div>
+
+
+<script>
+
+function createResume(){
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let phone=document.getElementById("phone").value;
+let skills=document.getElementById("skills").value;
+let education=document.getElementById("education").value;
+let experience=document.getElementById("experience").value;
+
+
+document.getElementById("output").innerHTML=`
+
+<h2>${name}</h2>
+
+<p><b>Email:</b> ${email}</p>
+
+<p><b>Phone:</b> ${phone}</p>
+
+
+<h3>Skills</h3>
+<p>${skills}</p>
+
+
+<h3>Education</h3>
+<p>${education}</p>
+
+
+<h3>Experience</h3>
+<p>${experience}</p>
+
+`;
+
+}
+
+</script>
+
+
+</body>
+</html>
